@@ -273,6 +273,11 @@
   :root[data-theme="dark"] .ticker{color:#D9FFEF; border-color:rgba(61,240,166,.35);}
   :root[data-theme="dark"] .contact{border-top:1px solid rgba(61,240,166,.45);}
   .portrait{position:relative;}
+  /* dark shows the original photo; light shows the cutout over the paper colour */
+  .portrait .shot:has(img) span{display:none;}
+  .portrait .cut{display:none;}
+  :root[data-theme="light"] .portrait .cut{display:block;}
+  :root[data-theme="light"] .portrait .cut + img{display:none;}
   .portrait::before,.portrait::after{content:""; position:absolute; width:26px; height:26px; border:2px solid var(--blue); pointer-events:none;}
   .portrait::before{left:-12px; top:-12px; border-right:0; border-bottom:0;}
   .portrait::after{right:-12px; bottom:-12px; border-left:0; border-top:0;}
@@ -362,7 +367,7 @@
       </div>
       <figure class="portrait">
         <!-- Put your photo at assets/me.jpg (portrait, about 4:5). Until then the "R" shows. -->
-        <div class="shot"><span aria-hidden="true">R</span><img src="assets/me.jpg" alt="Rohith" onerror="this.remove()"></div>
+        <div class="shot"><span aria-hidden="true">R</span><img class="cut" src="assets/me-cutout.webp" alt="Rohith" onerror="this.remove()"><img src="assets/me.jpg" alt="Rohith" onerror="this.remove()"></div>
         <figcaption>Rohith B · Kerala, India</figcaption>
       </figure>
     </div>
